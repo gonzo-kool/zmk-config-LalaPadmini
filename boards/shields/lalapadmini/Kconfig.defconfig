@@ -19,6 +19,12 @@ config ZMK_STUDIO
 config ZMK_CUSTOM_SETTINGS_STUDIO_RPC
     default y
 
+config ZMK_CUSTOM_SETTINGS_RELAY_NOTIFICATION_QUEUE_SIZE
+    default 16
+
+config ZMK_CUSTOM_SETTINGS_NOTIFICATION_QUEUE_SIZE
+    default 16
+
 config ZMK_SETTINGS_RPC_STUDIO
     default y
 
@@ -63,5 +69,19 @@ if SHIELD_LALAPADMINI_LEFT || SHIELD_LALAPADMINI_RIGHT
 
 config ZMK_SPLIT
     default y
+
+endif
+
+# 左手側: 設定値を右手へ送るときに詰まらないようにする
+if SHIELD_LALAPADMINI_LEFT
+
+config ZMK_CUSTOM_SETTINGS_LIST_NOTIFICATION_BATCH_SIZE
+    default 2
+
+config ZMK_CUSTOM_SETTINGS_LIST_NOTIFICATION_DELAY_MS
+    default 30
+
+config BT_CONN_TX_MAX
+    default 20
 
 endif

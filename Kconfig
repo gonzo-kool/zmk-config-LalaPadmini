@@ -32,4 +32,9 @@ config LALAPAD_PINNACLE_REPORT_INTERVAL_MIN
 	　  Turn value down to 8ms to get sharp response if use with USB only.
 
 
+config LALAPAD_TRACKPAD_SETTINGS
+    bool "Expose trackpad settings (tap click) to DYA Studio"
+    default y
+    depends on ZMK_CUSTOM_SETTINGS
+
 endif

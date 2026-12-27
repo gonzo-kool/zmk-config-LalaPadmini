@@ -464,6 +464,20 @@ static int pinnacle_force_recalibrate(const struct device *dev) {
     return ret;
 }
 
+// タップ(クリック)の有効・無効を動作中に切り替える
+int pinnacle_set_tap(const struct device *dev, bool enabled) {
+    uint8_t feed_cfg2;
+    int ret = pinnacle_seq_read(dev, PINNACLE_FEED_CFG2, &feed_cfg2, 1);
+    if (ret < 0) {
+        LOG_ERR("can't read feed config2 %d", ret);
+        return ret;
+    }
+
+    WRITE_BIT(feed_cfg2, 1, !enabled); // bit1 = PINNACLE_FEED_CFG2_DIS_TAP
+
+    return pinnacle_write(dev, PINNACLE_FEED_CFG2, feed_cfg2);
+}
+
 int pinnacle_set_sleep(const struct device *dev, bool enabled) {
     uint8_t sys_cfg;
     int ret = pinnacle_seq_read(dev, PINNACLE_SYS_CFG, &sys_cfg, 1);

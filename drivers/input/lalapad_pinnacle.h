@@ -130,3 +130,4 @@ struct pinnacle_config {
 };
 
 int pinnacle_set_sleep(const struct device *dev, bool enabled);
+int pinnacle_set_tap(const struct device *dev, bool enabled);
