@@ -1,0 +1,35 @@
+# Based on https://github.com/ShiniNet/cirque-input-module (commit 16126b7), MIT License.
+# Renamed so that it does not collide with the Pinnacle driver built into Zephyr 4.1.
+properties:
+  dr-gpios:
+    type: phandle-array
+    description: Data ready pin for the trackpad
+  rotate-90:
+    type: boolean
+  x-invert:
+    type: boolean
+  y-invert:
+    type: boolean
+  sleep:
+    type: boolean
+  no-secondary-tap:
+    type: boolean
+  no-taps:
+    type: boolean
+  no-smoothing:
+    type: boolean
+  sensitivity:
+    type: string
+    enum:
+      - 1x
+      - 2x
+      - 3x
+      - 4x
+    description: ADC attenuation (sensitivity) setting.
+  x-axis-z-min:
+    type: int
+    default: 5
+  y-axis-z-min:
+    type: int
+    default: 4
+

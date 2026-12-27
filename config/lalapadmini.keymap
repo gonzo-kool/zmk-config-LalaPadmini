@@ -4,6 +4,9 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
+#include <behaviors/runtime_macro.dtsi>
+#include <behaviors/runtime-sensor-rotate.dtsi>
+#include <input/processors/runtime-input-processor.dtsi>
 
 #define DEFAULT_LAYER   0
 #define SECONDARY_LAYER 1
@@ -17,11 +20,64 @@
 // Mouse Scroll Value
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 100
 
+// DYA Studioで感度などを調整するためのプロセッサー (初期値は等倍なので操作感は変わらない)
+/ {
+    rip_padR: rip_padR {
+        compatible = "zmk,input-processor-runtime";
+        processor-label = "padR";
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_X>;
+        y-codes = <INPUT_REL_Y>;
+        track-remainders;
+        temp-layer-transparent-behavior = <&trans>;
+        temp-layer-kp-behavior = <&kp>;
+        temp-layer-keep-keycodes = <LEFT_CONTROL LEFT_SHIFT LEFT_ALT LEFT_GUI RIGHT_CONTROL RIGHT_SHIFT RIGHT_ALT RIGHT_GUI>;
+        #input-processor-cells = <0>;
+    };
+    rip_padL: rip_padL {
+        compatible = "zmk,input-processor-runtime";
+        processor-label = "padL";
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_X>;
+        y-codes = <INPUT_REL_Y>;
+        track-remainders;
+        temp-layer-transparent-behavior = <&trans>;
+        temp-layer-kp-behavior = <&kp>;
+        temp-layer-keep-keycodes = <LEFT_CONTROL LEFT_SHIFT LEFT_ALT LEFT_GUI RIGHT_CONTROL RIGHT_SHIFT RIGHT_ALT RIGHT_GUI>;
+        #input-processor-cells = <0>;
+    };
+    rip_scrlR: rip_scrlR {
+        compatible = "zmk,input-processor-runtime";
+        processor-label = "scrlR";
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_HWHEEL>;
+        y-codes = <INPUT_REL_WHEEL>;
+        track-remainders;
+        temp-layer-transparent-behavior = <&trans>;
+        temp-layer-kp-behavior = <&kp>;
+        temp-layer-keep-keycodes = <LEFT_CONTROL LEFT_SHIFT LEFT_ALT LEFT_GUI RIGHT_CONTROL RIGHT_SHIFT RIGHT_ALT RIGHT_GUI>;
+        #input-processor-cells = <0>;
+    };
+    rip_scrlL: rip_scrlL {
+        compatible = "zmk,input-processor-runtime";
+        processor-label = "scrlL";
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_HWHEEL>;
+        y-codes = <INPUT_REL_WHEEL>;
+        track-remainders;
+        temp-layer-transparent-behavior = <&trans>;
+        temp-layer-kp-behavior = <&kp>;
+        temp-layer-keep-keycodes = <LEFT_CONTROL LEFT_SHIFT LEFT_ALT LEFT_GUI RIGHT_CONTROL RIGHT_SHIFT RIGHT_ALT RIGHT_GUI>;
+        #input-processor-cells = <0>;
+    };
+};
+
 // cirque trackpad input&layer control
 &glidepoint_listener_R {
     input-processors =
         <&zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
         <&zip_xy_scaler 3 2>,
+        <&rip_padR>,
         <&zip_temp_layer MOUSE_R_LAYER 300>;
 
     lowspeedmode {
@@ -29,6 +85,7 @@
         input-processors =
             <&zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
             <&zip_xy_scaler 3 5>,
+            <&rip_padR>,
             <&zip_temp_layer MOUSE_R_LAYER 300>;
     };
 
@@ -37,7 +94,8 @@
         input-processors =
             <&zip_xy_to_scroll_mapper>,
             <&zip_scroll_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_Y_INVERT)>,
-            <&zip_scroll_scaler 1 32>;
+            <&zip_scroll_scaler 1 32>,
+                <&rip_scrlR>;
     };
 };
 
@@ -45,6 +103,7 @@
     input-processors =
         <&zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
         <&zip_xy_scaler 3 2>,
+        <&rip_padL>,
         <&zip_temp_layer MOUSE_L_LAYER 300>;
 
     lowspeedmode {
@@ -52,6 +111,7 @@
         input-processors =
             <&zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
             <&zip_xy_scaler 3 4>,
+            <&rip_padL>,
             <&zip_temp_layer MOUSE_L_LAYER 300>;
     };
 
@@ -60,7 +120,8 @@
         input-processors =
             <&zip_xy_to_scroll_mapper>,
             <&zip_scroll_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_Y_INVERT)>,
-            <&zip_scroll_scaler 1 32>;
+            <&zip_scroll_scaler 1 32>,
+                <&rip_scrlL>;
     };
 };
 
@@ -73,41 +134,46 @@
         // Encoder to Mouse Scroll
 
         scroll_up_down: behavior_sensor_rotate_mouse_wheel_up_down {
-            compatible = "zmk,behavior-sensor-rotate";
+            compatible = "zmk,behavior-runtime-sensor-rotate";
             #sensor-binding-cells = <0>;
-            bindings = <&msc SCRL_UP>, <&msc SCRL_DOWN>;
+            cw-binding = <&msc SCRL_UP>;
+            ccw-binding = <&msc SCRL_DOWN>;
 
             tap-ms = <20>;
         };
 
         scroll_down_up: behavior_sensor_rotate_mouse_wheel_down_up {
-            compatible = "zmk,behavior-sensor-rotate";
+            compatible = "zmk,behavior-runtime-sensor-rotate";
             #sensor-binding-cells = <0>;
-            bindings = <&msc SCRL_DOWN>, <&msc SCRL_UP>;
+            cw-binding = <&msc SCRL_DOWN>;
+            ccw-binding = <&msc SCRL_UP>;
 
             tap-ms = <20>;
         };
 
         scroll_left_right: behavior_sensor_rotate_mouse_wheel_left_right {
-            compatible = "zmk,behavior-sensor-rotate";
+            compatible = "zmk,behavior-runtime-sensor-rotate";
             #sensor-binding-cells = <0>;
-            bindings = <&msc SCRL_LEFT>, <&msc SCRL_RIGHT>;
+            cw-binding = <&msc SCRL_LEFT>;
+            ccw-binding = <&msc SCRL_RIGHT>;
 
             tap-ms = <20>;
         };
 
         scroll_right_left: behavior_sensor_rotate_mouse_wheel_right_left {
-            compatible = "zmk,behavior-sensor-rotate";
+            compatible = "zmk,behavior-runtime-sensor-rotate";
             #sensor-binding-cells = <0>;
-            bindings = <&msc SCRL_RIGHT>, <&msc SCRL_LEFT>;
+            cw-binding = <&msc SCRL_RIGHT>;
+            ccw-binding = <&msc SCRL_LEFT>;
 
             tap-ms = <20>;
         };
 
         volume_up_down: behavior_sensor_rotate_volume_up_down {
-            compatible = "zmk,behavior-sensor-rotate";
+            compatible = "zmk,behavior-runtime-sensor-rotate";
             #sensor-binding-cells = <0>;
-            bindings = <&kp C_VOLUME_UP>, <&kp C_VOLUME_DOWN>;
+            cw-binding = <&kp C_VOLUME_UP>;
+            ccw-binding = <&kp C_VOLUME_DOWN>;
 
             tap-ms = <20>;
         };
@@ -130,31 +196,37 @@
         };
     };
 
-    combos {
-        compatible = "zmk,combos";
+    // DYA Studioで編集できるコンボ (ここは初期値)
+    runtime_combo_defaults {
+        compatible = "cormoran,runtime-combo-defaults";
 
-        CONBO_ESC {
-            bindings = <&kp ESCAPE>;
+        combo_esc {
+            display-name = "Esc";
             key-positions = <0 1>;
+            bindings = <&kp ESCAPE>;
         };
 
-        COMBO_TAB {
-            bindings = <&kp TAB>;
+        combo_tab {
+            display-name = "Tab";
             key-positions = <10 11>;
+            bindings = <&kp TAB>;
+            timeout-ms = <25>;
+            require-prior-idle-ms = <170>;
         };
 
-        COMBO_WIN {
-            bindings = <&kp LWIN>;
+        combo_win {
+            display-name = "Win";
             key-positions = <30 31>;
+            bindings = <&kp LWIN>;
         };
     };
 
-    macros {
-        MACRO_LTAP: MACRO_LTAP {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
+    // DYA Studioで編集できるマクロ (ここは初期値)。キーマップでは &rmacro 0
+    runtime_macro_defaults {
+        rmacro_default_0 {
+            compatible = "cormoran,runtime-macro-default";
+            macro-name = "LTAP";
             bindings = <&mkp LCLK>;
-            label = "MACRO_LTAP";
         };
     };
 
@@ -213,7 +285,7 @@
             display-name = "mouse_r_layer";
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans  &trans       &mkp MCLK  &trans     &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &MACRO_LTAP  &mkp LCLK  &mkp RCLK  &mo 5
+&trans  &trans  &trans  &trans  &trans  &trans  &rmacro 0     &mkp LCLK  &mkp RCLK  &mo 5
 &trans  &trans  &trans  &trans  &trans  &trans  &mkp MB4     &none      &mkp MB5   &trans
 &trans  &trans          &trans  &trans  &trans  &trans                  &trans     &trans
             >;
@@ -233,7 +305,7 @@
             display-name = "mouse_l_layer";
             bindings = <
 &trans  &trans       &mkp MCLK  &trans     &trans  &trans  &trans  &trans  &trans  &trans
-&mo 7   &MACRO_LTAP  &mkp LCLK  &mkp RCLK  &trans  &trans  &trans  &trans  &trans  &trans
+&mo 7   &rmacro 0     &mkp LCLK  &mkp RCLK  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &mkp MB4     &trans     &mkp MB5   &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans                  &trans     &trans  &trans  &trans          &trans  &trans
             >;

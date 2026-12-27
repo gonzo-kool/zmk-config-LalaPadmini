@@ -1,0 +1,67 @@
+if SHIELD_LALAPADMINI_RIGHT
+
+config ZMK_KEYBOARD_NAME
+    default "Lalapadmini"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+config ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS
+    default 1
+    
+config BT_MAX_CONN
+    default 5
+
+# ZMK Studio / DYA Studio (右手=セントラルのみ)
+config ZMK_STUDIO
+    default y
+
+config ZMK_CUSTOM_SETTINGS_STUDIO_RPC
+    default y
+
+config ZMK_SETTINGS_RPC_STUDIO
+    default y
+
+# コンボ・マクロ・エンコーダー・トラックパッドを実行時に読み書きする機能
+choice ZMK_BEHAVIOR_LOCAL_ID_TYPE
+    default ZMK_BEHAVIOR_LOCAL_ID_TYPE_CRC16
+endchoice
+
+config ZMK_RUNTIME_MACRO
+    default y
+
+config ZMK_RUNTIME_MACRO_STUDIO_RPC
+    default y
+
+config ZMK_RUNTIME_MACRO_COUNT
+    default 16
+
+config ZMK_RUNTIME_COMBO
+    default y
+
+config ZMK_RUNTIME_COMBO_STUDIO_RPC
+    default y
+
+config ZMK_RUNTIME_COMBO_MAX_COMBOS
+    default 16
+
+config ZMK_RUNTIME_SENSOR_ROTATE
+    default y
+
+config ZMK_RUNTIME_SENSOR_ROTATE_STUDIO_RPC
+    default y
+
+config ZMK_RUNTIME_INPUT_PROCESSOR
+    default y
+
+config ZMK_RUNTIME_INPUT_PROCESSOR_STUDIO_RPC
+    default y
+
+endif
+
+if SHIELD_LALAPADMINI_LEFT || SHIELD_LALAPADMINI_RIGHT
+
+config ZMK_SPLIT
+    default y
+
+endif

@@ -80,6 +80,11 @@
     };
 };
 
+// NFCピンをGPIOとして使う (以前の CONFIG_NFCT_PINS_AS_GPIOS)
+&uicr {
+    nfct-pins-as-gpios;
+};
+
 // SPI
 &qspi {
 	status = "disabled";
@@ -89,7 +94,7 @@
     cs-gpios = <&gpio1 10 (GPIO_ACTIVE_LOW )>, <&gpio0 13 (GPIO_PULL_UP)>;//dummy
 
     glidepoint: glidepoint@0 {
-        compatible = "cirque,pinnacle";
+        compatible = "lalapad,pinnacle";
         status = "okay";
         reg = <0>;
         spi-max-frequency = <1000000>;

@@ -1,0 +1,8 @@
+# Based on https://github.com/ShiniNet/cirque-input-module (commit 16126b7), MIT License.
+# Renamed so that it does not collide with the Pinnacle driver built into Zephyr 4.1.
+description: |
+  Sensor driver for the Cirque Pinnacle trackpad ASICs, using the I2C interface
+
+compatible: "lalapad,pinnacle"
+
+include: ["i2c-device.yaml", "lalapad,pinnacle-common.yaml"]
